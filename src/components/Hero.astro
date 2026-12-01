@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+
+const { hero } = site;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+	<div class="container hero-inner">
+		<div class="hero-copy">
+			<p class="eyebrow hero-eyebrow">{hero.eyebrow}</p>
+
+			<h1 id="hero-title" class="hero-title">
+				<span class="hero-name">
+					<span class="glitch" data-text={hero.titleLead}>{hero.titleLead}</span>
+				</span>
+				<span class="hero-name">
+					<span class="glitch accent" data-text={hero.titleAccent}>{hero.titleAccent}</span>
+				</span>
+			</h1>
+
+			<p class="lead hero-lead">{hero.lead}</p>
+
+			<div class="hero-actions">
+				<a class="button-primary" href="#projects">
+					{hero.primaryCta}
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path
+							d="M8 3v10M4 9l4 4 4-4"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"></path>
+					</svg>
+				</a>
+				<a class="button-secondary" href="#contact">
+					{hero.secondaryCta}
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path
+							d="M3 8h10M9 4l4 4-4 4"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"></path>
+					</svg>
+				</a>
+			</div>
+
+			<p class="hero-note">
+				<span class="brand-dot" aria-hidden="true"></span>
+				<span>{site.location}</span>
+				<span aria-hidden="true">/</span>
+				<span>mostly online</span>
+			</p>
+		</div>
+
+		<div class="terminal" aria-hidden="true">
+			<div class="terminal-bar">
+				<span class="terminal-dot"></span>
+				<span class="terminal-dot"></span>
+				<span class="terminal-dot"></span>
+				<span class="terminal-path">{hero.terminal.path}</span>
+			</div>
+			<div class="terminal-body">
+				{
+					hero.terminal.lines.map((line) => (
+						<div class="terminal-line">
+							<span class="terminal-prompt">$</span>{' '}
+							<span class="terminal-command">{line.command}</span>
+							{line.output.map((output) => (
+								<div class="terminal-output">{output}</div>
+							))}
+						</div>
+					))
+				}
+				<div class="terminal-line">
+					<span class="terminal-prompt">$</span> <span class="terminal-cursor"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

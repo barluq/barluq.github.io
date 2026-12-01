@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="ticker" aria-hidden="true">
+	<div class="ticker-track">
+		<div class="ticker-group">
+			{site.ticker.map((item) => <span class="ticker-item">{item}</span>)}
+		</div>
+		<div class="ticker-group">
+			{site.ticker.map((item) => <span class="ticker-item">{item}</span>)}
+		</div>
+	</div>
+</div>

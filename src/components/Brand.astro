@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+	href?: string;
+}
+
+const { href = '/' } = Astro.props;
+---
+
+<a class="brand" href={href} aria-label={`${site.handle} — home`}>
+	<span class="brand-mark" aria-hidden="true">&gt;_</span>
+	<span>{site.handle}</span>
+	<span class="brand-dot" aria-hidden="true"></span>
+</a>
