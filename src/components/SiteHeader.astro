@@ -17,7 +17,7 @@ import { site } from '../data/site';
 					))
 				}
 			</ul>
-			<a class="button-primary header-cta" href={site.contactHref}>Say hello</a>
+			<a class="button-primary header-cta" href={site.contactHref}>{site.headerCta}</a>
 		</nav>
 
 		<button
@@ -38,7 +38,7 @@ import { site } from '../data/site';
 	<div class="mobile-menu" id="mobile-menu" data-nav-menu hidden>
 		<nav class="container" aria-label="Mobile">
 			{site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
-			<a class="button-primary" href={site.contactHref}>Say hello</a>
+			<a class="button-primary" href={site.contactHref}>{site.headerCta}</a>
 		</nav>
 	</div>
 </header>

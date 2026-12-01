@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+
+const { openSource } = site;
+---
+
+<section class="section section--tight" id="open" aria-labelledby="open-title" tabindex="-1">
+	<div class="container">
+		<div class="open-grid">
+			<div class="open-copy" data-reveal>
+				<p class="eyebrow">{openSource.eyebrow}</p>
+				<h2 id="open-title">{openSource.title}</h2>
+				<p class="lead">{openSource.lead}</p>
+				<p class="open-closing">{openSource.closing}</p>
+			</div>
+
+			<ul class="principles open-commitments">
+				{
+					openSource.commitments.map((commitment, index) => (
+						<li class="principle" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+							<span class="principle-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+							<div>
+								<h3>{commitment.title}</h3>
+								<p>{commitment.description}</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

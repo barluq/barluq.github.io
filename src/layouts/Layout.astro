@@ -26,7 +26,7 @@ const {
 
 const canonical = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL('/og-image.png', site.url);
-const ogImageAlt = `${site.name} — builder, breaker, tinkerer`;
+const ogImageAlt = `${site.name} — ${site.tagline}`;
 
 const graph = {
 	'@context': 'https://schema.org',
@@ -38,16 +38,23 @@ const graph = {
 			alternateName: site.handle,
 			url: site.url,
 			email: `mailto:${site.email}`,
-			jobTitle: 'Software builder and security tinkerer',
+			jobTitle: 'Freelance AI systems engineer',
 			description: site.description,
-			sameAs: [site.github],
+			sameAs: [site.github, site.linkedin],
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'University of Hradec Králové',
+			},
 			knowsAbout: [
-				'Software engineering',
-				'Web development',
-				'Cybersecurity',
-				'Free software',
+				'AI agentic systems',
+				'Open-weight language models',
+				'Retrieval-augmented generation',
+				'Vector databases',
+				'AI agent security',
+				'Tool permissions and guardrails',
+				'Software architecture',
 				'Geospatial information systems',
-				'Self-hosting',
+				'Open-source software',
 			],
 		},
 		{

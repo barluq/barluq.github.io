@@ -50,10 +50,10 @@ const ogSvg = `
 	<text x="176" y="126" fill="#f3ecff" font-family="monospace" font-size="30" letter-spacing="2">barluq</text>
 
 	<text x="64" y="330" fill="#f3ecff" font-family="sans-serif" font-weight="700" font-size="108" letter-spacing="-3">LUKAS BARES</text>
-	<text x="66" y="400" fill="url(#fade)" font-family="monospace" font-size="34" letter-spacing="4">BUILDER / BREAKER / TINKERER</text>
+	<text x="66" y="400" fill="url(#fade)" font-family="monospace" font-size="34" letter-spacing="4">OPEN WEIGHTS / HARD LIMITS</text>
 
 	<line x1="64" y1="470" x2="1136" y2="470" stroke="#392351" stroke-width="1" />
-	<text x="64" y="524" fill="#ab98bf" font-family="monospace" font-size="24">free software · self-hosted · no trackers</text>
+	<text x="64" y="524" fill="#ab98bf" font-family="monospace" font-size="24">open source · open weights · no trackers</text>
 	<text x="1136" y="524" fill="#d8b4fe" font-family="monospace" font-size="24" text-anchor="end">barluq.com</text>
 </svg>
 `;
