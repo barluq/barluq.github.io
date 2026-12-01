@@ -29,7 +29,7 @@
 	--font-display: 'Unbounded', system-ui, sans-serif;
 	--font-body: 'Space Grotesk', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
-	--font-brush: 'Kaushan Script', var(--font-display), cursive;
+	--font-brush: 'Permanent Marker', var(--font-display), sans-serif;
 
 	--container: 72rem;
 	--gutter: clamp(1.15rem, 4vw, 2.5rem);
@@ -537,10 +537,11 @@ pre {
 .hero-title {
 	position: relative;
 	margin-bottom: 2rem;
-	font-family: var(--font-brush, 'Kaushan Script', cursive);
-	font-size: clamp(3.5rem, 10.5vw, 7.5rem);
-	line-height: 1.12;
+	font-family: var(--font-brush, 'Permanent Marker', sans-serif);
+	font-size: clamp(3.2rem, 10vw, 7rem);
+	line-height: 1.05;
 	letter-spacing: 0;
+	text-transform: uppercase;
 	text-shadow: 0 0 40px rgb(var(--primary-rgb) / 22%);
 	transform: rotate(-1deg);
 	transform-origin: left center;
@@ -549,6 +550,8 @@ pre {
 .hero-title .hero-name {
 	display: block;
 	width: fit-content;
+	transform: skewX(-8deg);
+	transform-origin: bottom left;
 }
 
 .hero-name--lead {
@@ -1112,6 +1115,10 @@ pre {
 
 	.hero-title {
 		transform: rotate(-0.5deg);
+	}
+
+	.hero-title .hero-name {
+		transform: skewX(-6deg);
 	}
 
 	.hero-splatter {
