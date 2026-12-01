@@ -908,6 +908,96 @@ pre {
 	gap: 0.75rem;
 }
 
+/* Timeline ---------------------------------------------------------------- */
+
+.timeline {
+	display: grid;
+	gap: 0;
+}
+
+.timeline-item {
+	display: grid;
+	grid-template-columns: 5.5rem 1fr;
+	gap: 1.25rem;
+	padding-block: 1.25rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.timeline-item:last-child {
+	border-bottom: none;
+}
+
+.timeline-year {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	padding-top: 0.15rem;
+	color: var(--primary);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.timeline-year time {
+	position: sticky;
+	top: calc(var(--header-height) + 2rem);
+}
+
+.timeline-now-dot {
+	flex: none;
+	width: 0.45rem;
+	height: 0.45rem;
+	margin-top: 0.35rem;
+	border-radius: 50%;
+	background: var(--acid);
+	box-shadow: 0 0 10px rgb(182 255 59 / 70%);
+}
+
+.timeline-body h3 {
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.timeline-current {
+	margin-left: 0.5rem;
+	color: var(--acid);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.timeline-meta {
+	margin-top: 0.2rem;
+	margin-bottom: 0.45rem;
+	color: var(--primary-soft);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.74rem;
+	letter-spacing: 0.06em;
+}
+
+.timeline-body > p:last-child {
+	color: var(--text-muted);
+	font-size: 0.94rem;
+	line-height: 1.6;
+}
+
+.timeline-note {
+	margin-top: 1.5rem;
+	padding-left: 0.9rem;
+	border-left: 2px solid var(--border-bright);
+	color: var(--text-muted);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.78rem;
+	line-height: 1.6;
+}
+
+.timeline-note--edu {
+	margin-top: 0.6rem;
+}
+
 /* Contact ----------------------------------------------------------------- */
 
 .contact-panel {
@@ -1131,6 +1221,11 @@ pre {
 	.terminal {
 		max-width: 34rem;
 		transform: none;
+	}
+
+	.timeline-item {
+		grid-template-columns: 3.5rem 1fr;
+		gap: 1rem;
 	}
 
 	.about-grid,

@@ -35,6 +35,13 @@ export interface ContactLink {
   href: string;
 }
 
+export interface TimelineEntry {
+  year: string;
+  title: string;
+  meta: string;
+  description: string;
+}
+
 export interface ContactDetail {
   label: string;
   value: string;
@@ -115,6 +122,7 @@ export const site = {
     { label: 'About', href: '#about' },
     { label: 'Capabilities', href: '#capabilities' },
     { label: 'Method', href: '#method' },
+    { label: 'Timeline', href: '#timeline' },
     { label: 'Contact', href: '#contact' },
   ] satisfies NavItem[],
 
@@ -153,7 +161,6 @@ export const site = {
     paragraphs: [
       'I design and build the whole path an agent needs to be useful: the model it runs on, the data it retrieves, the memory it keeps and the tools it can call.',
       'I spent nearly two decades building systems where a bad query, a leaked key or an unbounded loop has consequences. That instinct carries over to agents: scope the identity, constrain the input, log the decision, then try to break it.',
-      'Sixteen years freelancing full-stack, including microservices at Be Microservice, solutions architecture at Česká televize and senior GIS engineering at Gisat. Barluq since 2024. BSc and MSc, University of Hradec Králové, 2013–2018.',
     ],
     principles: [
       {
@@ -226,8 +233,60 @@ export const site = {
     steps: methodSteps,
   },
 
+  timeline: {
+    eyebrow: '05 // timeline',
+    title: 'The turns.',
+    lead: 'Not a CV. The points where the work changed shape, and what each one added.',
+    entries: [
+      {
+        year: '2008',
+        title: 'Went independent',
+        meta: 'Freelance \u00b7 full-stack',
+        description:
+          'First contract, whole stack: front end, back end, servers and the conversations in between. Sixteen years of owning the problem end to end.',
+      },
+      {
+        year: '2018',
+        title: 'Went distributed',
+        meta: 'Be Microservice \u00b7 microservices',
+        description:
+          'Split systems into services that could be deployed, observed and reasoned about separately. Learned where the seams belong.',
+      },
+      {
+        year: '2019',
+        title: 'Went on air',
+        meta: '\u010cesk\u00e1 televize \u00b7 solutions architect',
+        description:
+          'Media workflows where downtime is not a rounding error. Architecture with a deadline and an audience.',
+      },
+      {
+        year: '2022',
+        title: 'Went spatial',
+        meta: 'Gisat \u00b7 senior GIS engineer',
+        description:
+          'Vector and raster tiles, WebGL rendering, real-time tracking and a dozen external data feeds. Maps at a scale that punishes shortcuts.',
+      },
+      {
+        year: '2024',
+        title: 'Put my name on it',
+        meta: 'Barluq \u00b7 founder',
+        description:
+          'Geospatial applications under my own company, working directly with the people who use them.',
+      },
+      {
+        year: '2026',
+        title: 'Went agentic',
+        meta: 'Independent \u00b7 secured agentic systems',
+        description:
+          'Open-weight models, retrieval and memory, tool access and the fences around them. The same systems instinct, pointed at agents.',
+      },
+    ] satisfies TimelineEntry[],
+    note: 'Some of these overlapped. The years mark when each turn started.',
+    education: 'BSc and MSc, University of Hradec Králové, 2013\u20132018.',
+  },
+
   contact: {
-    eyebrow: '05 // contact',
+    eyebrow: '06 // contact',
     title: 'Bring me the awkward part.',
     lead: 'Freelance work for teams putting agents near real systems: architecture, retrieval, tool permissions and the security review that makes them shippable.',
     links: [
