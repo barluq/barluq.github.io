@@ -58,10 +58,12 @@ npm run generate-images   # only when the mark or social card copy changes
 - Palette and spacing come from CSS custom properties at the top of
   `global.css`. Keep the dark violet direction; do not introduce light-mode
   sections.
-- Typography trio: Unbounded (`--font-display`), Space Grotesk (`--font-body`),
-  JetBrains Mono (`--font-mono`), self-hosted from Fontsource. The `@fontsource`
-  CSS is imported in `Layout.astro`; do not switch to CDN-loaded fonts. Labels,
-  tags and terminal copy use mono and uppercase.
+- Typography: Unbounded (`--font-display`), Space Grotesk (`--font-body`),
+  JetBrains Mono (`--font-mono`) and Rubik Wet Paint (`--font-brush`), all
+  self-hosted from Fontsource. The `@fontsource` CSS is imported in
+  `Layout.astro`; do not switch to CDN-loaded fonts. Labels, tags and terminal
+  copy use mono and uppercase. The brush face is **hero only** — never use it
+  for section headings or body copy.
 - The look is deliberately hard-edged: square-ish corners, 1px borders, offset
   shadows and dotted/dashed rules. Avoid soft corporate gradients and pill
   buttons.
