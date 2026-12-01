@@ -11,7 +11,7 @@ no database, no analytics, no third-party scripts.
 - Astro 7 static site generation, TypeScript strict.
 - Hand-written CSS with custom properties in `src/styles/global.css`.
 - Fonts self-hosted from npm through Fontsource (Unbounded, Space Grotesk,
-  JetBrains Mono, Sedgwick Ave Display). Builds do not fetch fonts from a CDN.
+  JetBrains Mono, Kaushan Script). Builds do not fetch fonts from a CDN.
 - Deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
 ## Requirements

@@ -59,7 +59,7 @@ npm run generate-images   # only when the mark or social card copy changes
   `global.css`. Keep the dark violet direction; do not introduce light-mode
   sections.
 - Typography: Unbounded (`--font-display`), Space Grotesk (`--font-body`),
-  JetBrains Mono (`--font-mono`) and Sedgwick Ave Display (`--font-brush`), all
+  JetBrains Mono (`--font-mono`) and Kaushan Script (`--font-brush`), all
   self-hosted from Fontsource. The `@fontsource` CSS is imported in
   `Layout.astro`; do not switch to CDN-loaded fonts. Labels, tags and terminal
   copy use mono and uppercase. The brush face is **hero only** — never use it
