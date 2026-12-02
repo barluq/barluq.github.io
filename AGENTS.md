@@ -8,8 +8,11 @@ Live at https://barluq.com.
 
 - Astro 7 static site, TypeScript strict. No UI framework, no SSR, no database.
 - One page `/` with sections Hero, Ticker, Compare, About, Open Source, Timeline and Contact.
-  `/404`, `/cookies` and `/accessibility` are standalone pages.
-- Deployed to GitHub Pages by `.github/workflows/deploy.yml` on push to `main`.
+  `/404`, `/cookies` and `/accessibility` are standalone pages; `/version.json`
+  is a static deployment metadata endpoint.
+- Pushes to `main` only run the `Validate` workflow. Production is deployed to
+  GitHub Pages by `.github/workflows/deploy.yml` when a `vMAJOR.MINOR.PATCH`
+  tag is pushed, or manually for a rollback. Tags must match `package.json`.
   Node is pinned in `.node-version`; no manual deploy step.
 - Custom domain through `public/CNAME`; `site` in `astro.config.mjs` must stay
   `https://barluq.com`.
@@ -17,14 +20,15 @@ Live at https://barluq.com.
 ## Commands
 
 ```sh
-npm install
+npm ci
 npm run dev
+npm run check
 npm run build
 npm run preview
 npm run generate-images   # only when the mark or social card copy changes
 ```
 
-`npm run build` must pass before merging.
+`npm run check` and `npm run build` must pass before merging.
 
 ## Architecture
 
@@ -39,6 +43,8 @@ npm run generate-images   # only when the mark or social card copy changes
   before adding CSS.
 - `src/layouts/Layout.astro` owns head metadata, JSON-LD, fonts, the skip link
   and the reveal-on-scroll observer.
+- `src/pages/version.json.ts` prerenders the deployment metadata: version from
+  `package.json`, short commit and UTC build time.
 - `public/` is only for fixed URLs (favicons, manifest, CNAME, robots.txt,
   social card). Generated files are committed so builds do not need the network.
 
@@ -50,8 +56,8 @@ npm run generate-images   # only when the mark or social card copy changes
    `<section class="section" id="..." aria-labelledby="...-title" tabindex="-1">`
    with `SectionHeading`, then the shared primitives.
 4. Render it in `src/pages/index.astro` in the intended order.
-5. Run `npm run build` and check mobile, keyboard navigation, anchor offset and
-   reduced motion.
+5. Run `npm run check && npm run build` and check mobile, keyboard navigation,
+   anchor offset and reduced motion.
 
 ## Design conventions
 
@@ -86,6 +92,7 @@ npm run generate-images   # only when the mark or social card copy changes
 
 ## Documentation
 
+- [docs/RELEASING.md](docs/RELEASING.md)
 - https://docs.astro.build/en/guides/routing/
 - https://docs.astro.build/en/basics/astro-components/
 - https://docs.astro.build/en/guides/styling/
