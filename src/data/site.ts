@@ -394,7 +394,6 @@ export const site = {
       { label: 'Working', value: 'Remote, CET' },
       { label: 'VAT', value: 'CZ685728881' },
       { label: 'Engagements', value: 'Project or retainer' },
-      { label: 'Handover', value: 'Source, evals, docs' },
     ] satisfies ContactDetail[],
     cta: 'Start a project',
   },
