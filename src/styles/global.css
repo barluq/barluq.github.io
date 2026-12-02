@@ -872,30 +872,237 @@ pre {
 
 /* About ------------------------------------------------------------------- */
 
-.about-grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-	gap: clamp(2rem, 5vw, 4.5rem);
-	align-items: start;
+.diagram {
+	margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+	padding: clamp(0.5rem, 1.5vw, 1rem);
+	border: 1px solid var(--line);
+	background: rgb(var(--surface-rgb) / 40%);
+	box-shadow: 6px 6px 0 rgb(var(--primary-rgb) / 12%);
 }
 
-.about-copy p + p {
-	margin-top: 1rem;
+.diagram-art {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
-.about-copy {
-	max-width: 40rem;
+.diagram-art--tall {
+	display: none;
+	max-width: 26rem;
+	margin-inline: auto;
+}
+
+.diagram text {
+	font-family: var(--font-mono, monospace);
+}
+
+.dg-name {
+	fill: var(--text);
+	font-size: 12px;
+}
+
+.dg-sub {
+	fill: var(--text);
+	font-size: 11px;
+}
+
+.dg-provider {
+	fill: var(--text);
+	font-size: 11.5px;
+}
+
+.dg-text {
+	fill: var(--text-muted);
+	font-size: 10px;
+	letter-spacing: 0.3px;
+}
+
+.dg-label {
+	fill: var(--primary-soft);
+	font-size: 9.2px;
+	letter-spacing: 1.3px;
+}
+
+.dg-flow {
+	fill: var(--text-muted);
+	font-size: 9.2px;
+	letter-spacing: 0.7px;
+}
+
+.dg-note {
+	fill: var(--primary-hot);
+	font-size: 10px;
+	letter-spacing: 0.2px;
+}
+
+.dg-num {
+	fill: var(--primary);
+	font-size: 7.5px;
+}
+
+.dg-chip {
+	fill: none;
+	stroke: var(--primary-hot);
+	stroke-width: 1;
+}
+
+.dg-chip-text {
+	fill: var(--primary-hot);
+	font-size: 8px;
+	letter-spacing: 1px;
+}
+
+.dg-box {
+	fill: var(--surface);
+	stroke: var(--border);
+	stroke-width: 1;
+}
+
+.dg-box-strong {
+	fill: var(--surface-2);
+	stroke: var(--border-bright);
+	stroke-width: 1;
+}
+
+.dg-badge {
+	fill: var(--bg);
+	stroke: var(--primary);
+	stroke-width: 1;
+}
+
+.dg-shadow {
+	fill: var(--primary);
+	fill-opacity: 0.1;
+}
+
+.dg-dashed {
+	stroke-dasharray: 4 4;
+}
+
+.dg-fence {
+	fill: none;
+	stroke: var(--border-bright);
+	stroke-width: 1;
+	stroke-dasharray: 5 5;
+}
+
+.dg-wire {
+	fill: none;
+	stroke: var(--border-bright);
+	stroke-width: 1;
+}
+
+.dg-wire-muted {
+	fill: none;
+	stroke: var(--border-bright);
+	stroke-opacity: 0.55;
+	stroke-width: 1;
+}
+
+.dg-wire-hot {
+	fill: none;
+	stroke: var(--primary-hot);
+	stroke-width: 1;
+	stroke-dasharray: 3 4;
+}
+
+.dg-rule {
+	stroke: var(--border);
+	stroke-width: 1;
+	stroke-dasharray: 2 5;
+}
+
+.dg-hair {
+	stroke: var(--border);
+	stroke-width: 1;
+}
+
+.dg-mark {
+	fill: var(--primary);
+}
+
+.dg-x {
+	stroke: var(--primary-hot);
+	stroke-width: 1.4;
+}
+
+.dg-port {
+	fill: var(--primary-hot);
+}
+
+.dg-dot {
+	fill: var(--acid);
+}
+
+.dg-arrow path {
+	stroke: var(--border-bright);
+}
+
+.dg-arrow--muted path {
+	stroke-opacity: 0.55;
+}
+
+.dg-packet {
+	fill: none;
+	stroke: var(--primary-hover);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-dasharray: 1.5 16;
+	animation: dg-flow 7s linear infinite;
+}
+
+.diagram-art--tall .dg-name {
+	font-size: 14px;
+}
+
+.diagram-art--tall .dg-sub {
+	font-size: 13px;
+}
+
+.diagram-art--tall .dg-provider {
+	font-size: 10.5px;
+}
+
+.diagram-art--tall .dg-text {
+	font-size: 11px;
+}
+
+.diagram-art--tall .dg-label {
+	font-size: 10px;
+}
+
+.diagram-art--tall .dg-flow {
+	font-size: 10px;
+	letter-spacing: 0.3px;
+}
+
+.diagram-art--tall .dg-note {
+	font-size: 9.5px;
+}
+
+.diagram-caption {
+	margin-top: 0.9rem;
+	padding-left: 0.75rem;
+	border-left: 2px solid var(--primary);
 	color: var(--text-muted);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.78rem;
+	line-height: 1.65;
 }
 
-.about-copy p:first-child {
-	color: var(--text);
-	font-size: 1.08rem;
+@keyframes dg-flow {
+	to {
+		stroke-dashoffset: -175;
+	}
 }
 
 .principles {
 	display: grid;
 	gap: 0.75rem;
+}
+
+.principles--legend {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .principle {
@@ -1389,10 +1596,10 @@ pre {
 		gap: 1rem;
 	}
 
-	.about-grid,
 	.open-grid,
 	.method-grid,
-	.contact-panel {
+	.contact-panel,
+	.principles--legend {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -1402,6 +1609,16 @@ pre {
 
 	.contact-list {
 		max-width: 34rem;
+	}
+}
+
+@media (max-width: 960px) {
+	.diagram-art--wide {
+		display: none;
+	}
+
+	.diagram-art--tall {
+		display: block;
 	}
 }
 
@@ -1442,5 +1659,9 @@ pre {
 	.js [data-reveal] {
 		opacity: 1;
 		transform: none;
+	}
+
+	.dg-packet {
+		animation: none;
 	}
 }

@@ -62,6 +62,53 @@ export interface ContactDetail {
   value: string;
 }
 
+export interface DiagramRow {
+  title: string;
+  detail: string;
+}
+
+export interface DiagramSection {
+  title: string;
+  caption: string;
+  taskLabel: string;
+  task: string;
+  figure: string;
+  fence: string;
+  flow: {
+    models: string;
+    tools: string;
+    untrusted: string;
+    dataIn: string;
+    recall: string;
+  };
+  blocked: string;
+  agents: {
+    label: string;
+    rows: DiagramRow[];
+  };
+  memory: {
+    label: string;
+    rows: DiagramRow[];
+  };
+  gateway: {
+    label: string;
+    title: string;
+    checks: string[];
+    note: string;
+  };
+  providers: {
+    label: string;
+    lines: string[];
+    tag: string;
+  };
+  web: {
+    label: string;
+    title: string;
+    lines: string[];
+    note: string;
+  };
+}
+
 const capabilities: Capability[] = [
   {
     label: 'design',
@@ -116,6 +163,57 @@ const methodSteps: MethodStep[] = [
       'Traces, audit logs, an injection corpus and evals in CI. If you cannot see what it did, you cannot defend it.',
   },
 ];
+
+const diagram: DiagramSection = {
+  title: 'System map: local agents, routed inference, the open web',
+  caption:
+    'Agent state and memory stay local. Model calls go out through one gateway to providers that keep nothing, and tool traffic leaves through the same door. Whatever comes back is data before it is an instruction.',
+  taskLabel: 'task',
+  task: 'scrape 38 suppliers · reconcile · draft replies',
+  figure: 'fig. 02',
+  fence: 'local runtime',
+  flow: {
+    models: 'models · zdr',
+    tools: 'tools · egress',
+    untrusted: 'untrusted',
+    dataIn: 'untrusted data in',
+    recall: 'recall / write',
+  },
+  blocked: 'data is not an instruction',
+  agents: {
+    label: 'agents',
+    rows: [
+      { title: 'planner', detail: 'decompose, delegate' },
+      { title: 'workers', detail: 'retrieval, memory' },
+      { title: 'tools', detail: 'browser, APIs, code' },
+    ],
+  },
+  memory: {
+    label: 'memory',
+    rows: [
+      { title: 'store', detail: 'local provider' },
+      { title: 'vector db', detail: 'pgvector · qdrant' },
+      { title: 'context', detail: 'notes · repos · docs' },
+    ],
+  },
+  gateway: {
+    label: 'gateway',
+    title: 'router · egress',
+    checks: ['scoped keys', 'budgets', 'zdr providers only', 'egress allowlist', 'audit log'],
+    note: 'every call, logged',
+  },
+  providers: {
+    label: 'model providers',
+    lines: ['openrouter · requesty', 'zero retention', 'no training'],
+    tag: 'ZDR',
+  },
+  web: {
+    label: 'the web',
+    title: 'pages · APIs',
+    lines: ['read · extract · click'],
+    note: 'hostile until proven',
+  },
+};
 
 export const site = {
   name: 'Lukas Bares',
@@ -205,17 +303,14 @@ export const site = {
 
   about: {
     eyebrow: '02 // about',
-    title: 'Agents, with the brakes fitted.',
+    title: 'Agents that fail safely.',
     lead: 'The interesting part is not the demo. It is what happens when the demo meets a hostile web page and a production database.',
-    paragraphs: [
-      'I design and build the whole path an agent needs to be useful: the model it runs on, the data it retrieves, the memory it keeps and the tools it can call.',
-      'I spent nearly two decades building systems where a bad query, a leaked key or an unbounded loop has consequences. That instinct carries over to agents: scope the identity, constrain the input, log the decision, then try to break it.',
-    ],
+    diagram,
     principles: [
       {
-        title: 'Own your stack',
+        title: 'Own the state',
         description:
-          'Self-hosted inference, retrieval and memory. Your prompts, documents and logs stay on hardware you control.',
+          'Memory, retrieval and logs stay on hardware you control. Model calls go out to providers that keep nothing — zero retention, no training.',
       },
       {
         title: 'Least privilege by default',
@@ -231,7 +326,7 @@ export const site = {
     toolbox: [
       {
         label: 'models',
-        items: ['Llama', 'Qwen', 'Mistral', 'DeepSeek', 'vLLM', 'llama.cpp'],
+        items: ['Llama', 'Qwen', 'DeepSeek', 'OpenRouter', 'Requesty', 'vLLM'],
       },
       {
         label: 'context',
@@ -246,23 +341,23 @@ export const site = {
 
   openSource: {
     eyebrow: '03 // open source',
-    title: 'Nothing security-critical should be a black box.',
+    title: 'No vendor lock-in. Your rules.',
     lead: 'Open source is how I make security claims checkable. If a component holds credentials, decides what an agent can touch or shapes the answer it gives, you should be able to read it.',
     commitments: [
       {
         title: 'Open weights',
         description:
-          'Run the model on your own hardware, under a licence you can live with. Inspect the evals, swap the model, keep the system.',
+          'Open-weight models ship as downloadable parameters, not an API. Run them in an EU data centre or on hardware in your own office, so prompts and documents stay inside your network.',
       },
       {
-        title: 'Open code',
+        title: 'Open source',
         description:
-          'Retrieval, the tool gateway, permission checks and audit hooks are yours to read, fork and repair. Security-critical code behind a closed lid is just a promise.',
+          "Your permission checks, tool gateway and audit logs are readable code, not a vendor's promise. Security you can inspect, and source you can patch, fork or hand to another team.",
       },
       {
         title: 'Open standards',
         description:
-          'MCP, OpenAPI, OpenTelemetry, Postgres. Boring, documented interfaces so any part can be replaced without a rewrite.',
+          'MCP for tools, OpenTelemetry for traces, and HTTPS between the pieces. Documented interfaces, so any part can be replaced without a rewrite.',
       },
     ] satisfies Principle[],
     closing: 'The test: if I disappear tomorrow, you can still run, audit and repair the system.',
