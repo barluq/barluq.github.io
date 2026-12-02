@@ -178,7 +178,7 @@ export const site = {
       label: 'bad_ai_engineer',
       status: 'demo',
       points: [
-        'One vendor, two tabs',
+        'Vendor-locked to a specific AI provider',
         'Has never drawn the system',
         'Treats `curl | sh` as a security review',
         'Ships generated code unread',
