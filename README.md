@@ -12,7 +12,8 @@ no database, no analytics, no third-party scripts.
 - Hand-written CSS with custom properties in `src/styles/global.css`.
 - Fonts self-hosted from npm through Fontsource (Unbounded, Space Grotesk,
   JetBrains Mono, Permanent Marker). Builds do not fetch fonts from a CDN.
-- Deployed to GitHub Pages by GitHub Actions on every push to `main`.
+- Deployed to GitHub Pages by GitHub Actions when a release tag is pushed.
+  Pushes to `main` only run validation.
 
 ## Requirements
 
@@ -22,14 +23,16 @@ no database, no analytics, no third-party scripts.
 ## Commands
 
 ```sh
-npm install
+npm ci
 npm run dev          # local dev server
+npm run check        # astro check
 npm run build        # production build to dist/
 npm run preview      # preview the production build
 npm run generate-images  # regenerate favicons, app icons and og-image.png
 ```
 
-`npm run build` is the check that matters — it must pass before merging.
+`npm run check` and `npm run build` are the checks that matter — they must pass
+before merging.
 
 ## Project structure
 
@@ -39,12 +42,14 @@ src/
 ├── layouts/Layout.astro
 ├── pages/
 │   ├── index.astro     # composes the single page
-│   └── 404.astro
+│   ├── 404.astro
+│   └── version.json.ts # deployment metadata endpoint
 ├── components/         # presentational section components
 └── styles/global.css   # design tokens and shared primitives
 public/                 # fixed URLs: favicons, manifest, CNAME, robots.txt
 scripts/                # one-off asset generation
-.github/workflows/      # GitHub Pages deployment
+docs/RELEASING.md       # versioning, releases and rollback
+.github/workflows/      # CI and tag-triggered Pages deployment
 ```
 
 ## Editing content
@@ -89,11 +94,37 @@ npm run generate-images
 
 Re-run it only if the mark or the social card copy changes.
 
+## Versioning and releases
+
+The version lives in `package.json`. `main` is the integration branch: pushes
+and pull requests run validation but do not deploy. Production is deployed only
+when an annotated `vMAJOR.MINOR.PATCH` tag is pushed.
+
+```sh
+npm version patch -m "chore(release): v%s"
+git push origin main --follow-tags
+gh release create v1.0.1 --generate-notes
+```
+
+Use `minor` or `major` instead of `patch` as appropriate. See
+[docs/RELEASING.md](docs/RELEASING.md) for the full convention, verification
+steps and rollback instructions.
+
 ## Deployment
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds with
-`withastro/action@v3` and publishes through GitHub Pages. There is no manual
-deploy step and no `gh-pages` branch.
+Pushes and pull requests to `main` run `.github/workflows/ci.yml` — install from
+the lockfile, type check and production build — without deploying.
+
+Pushing a valid release tag runs `.github/workflows/deploy.yml`, which checks out
+the tag, verifies that it matches `package.json`, builds, uploads the GitHub
+Pages artifact and deploys it. Manual runs accept a release tag, which also
+provides the rollback path. There is no `gh-pages` branch.
+
+The deployed version is available at:
+
+```sh
+curl -s https://barluq.com/version.json
+```
 
 One-time repository setup:
 
