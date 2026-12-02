@@ -7,7 +7,7 @@ Live at https://barluq.com.
 ## Stack
 
 - Astro 7 static site, TypeScript strict. No UI framework, no SSR, no database.
-- One page `/` with sections Hero, Ticker, About, Projects and Contact.
+- One page `/` with sections Hero, Ticker, Compare, About, Open Source, Timeline and Contact.
   `/404` is a standalone error page.
 - Deployed to GitHub Pages by `.github/workflows/deploy.yml` on push to `main`.
   Node is pinned in `.node-version`; no manual deploy step.

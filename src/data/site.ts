@@ -18,16 +18,9 @@ export interface ToolboxGroup {
   items: string[];
 }
 
-export interface Capability {
-  label: string;
-  title: string;
-  description: string;
-}
 
-export interface MethodStep {
-  title: string;
-  description: string;
-}
+
+
 
 export interface ContactLink {
   label: string;
@@ -109,61 +102,6 @@ export interface DiagramSection {
   };
 }
 
-const capabilities: Capability[] = [
-  {
-    label: 'design',
-    title: 'Agent architecture',
-    description:
-      'Planning loops, tool calling, hand-offs and human approval gates. Built to fail safely, not just to look clever in a demo.',
-  },
-  {
-    label: 'retrieve',
-    title: 'Retrieval & memory',
-    description:
-      'RAG over your own corpus: chunking, embeddings, hybrid search, citations, and memory with retention rules that mean something.',
-  },
-  {
-    label: 'defend',
-    title: 'Security & guardrails',
-    description:
-      'Agent threat models, scoped credentials, sandboxed execution, egress control and audit logs. The checks are code you can read, not a policy document.',
-  },
-  {
-    label: 'operate',
-    title: 'Open-weight operations',
-    description:
-      'Self-hosted inference, quantisation, caching, cost control and observability. Your model, your hardware, your exit plan.',
-  },
-];
-
-const methodSteps: MethodStep[] = [
-  {
-    title: 'Map the blast radius',
-    description:
-      'What can the agent read, write, send and spend? Every tool gets an owner, a scope and a worst case.',
-  },
-  {
-    title: 'Scope the identity',
-    description:
-      'Short-lived credentials, per-tool permissions, no shared root keys. The agent is a user, not the system.',
-  },
-  {
-    title: 'Separate instructions from data',
-    description:
-      'Retrieved pages, emails and tool output are hostile until proven otherwise. Never let data become an instruction.',
-  },
-  {
-    title: 'Sandbox the tools',
-    description:
-      'Isolated execution, allow-listed egress, rate limits, timeouts and a hard stop before anything destructive.',
-  },
-  {
-    title: 'Watch it fail',
-    description:
-      'Traces, audit logs, an injection corpus and evals in CI. If you cannot see what it did, you cannot defend it.',
-  },
-];
-
 const diagram: DiagramSection = {
   title: 'System map: local agents, routed inference, the open web',
   caption:
@@ -234,8 +172,7 @@ export const site = {
   nav: [
     { label: 'Compare', href: '#compare' },
     { label: 'About', href: '#about' },
-    { label: 'Capabilities', href: '#capabilities' },
-    { label: 'Method', href: '#method' },
+    { label: 'Open source', href: '#open' },
     { label: 'Timeline', href: '#timeline' },
     { label: 'Contact', href: '#contact' },
   ] satisfies NavItem[],
@@ -363,22 +300,8 @@ export const site = {
     closing: 'The test: if I disappear tomorrow, you can still run, audit and repair the system.',
   },
 
-  capabilities: {
-    eyebrow: '04 // capabilities',
-    title: 'What I take on.',
-    lead: 'Focused freelance work, from the model to the tool call. Four parts of one system, built together and open where it counts.',
-    items: capabilities,
-  },
-
-  method: {
-    eyebrow: '05 // method',
-    title: 'Build the fence before the agent.',
-    lead: 'Prompt injection is a permissions problem wearing a language-model costume. This is the order I work in.',
-    steps: methodSteps,
-  },
-
   timeline: {
-    eyebrow: '06 // timeline',
+    eyebrow: '04 // timeline',
     title: 'The turns.',
     lead: 'Not a CV. The points where the work changed shape, and what each one added.',
     entries: [
@@ -430,7 +353,7 @@ export const site = {
   },
 
   contact: {
-    eyebrow: '07 // contact',
+    eyebrow: '05 // contact',
     title: 'Bring me the awkward part.',
     lead: 'Freelance work for teams putting agents near real systems: architecture, retrieval, tool permissions and the security review that makes them shippable.',
     links: [
