@@ -160,14 +160,12 @@ export const site = {
   },
 
   ticker: [
-    'Open source by default',
-    'Open-weight models',
-    'Agents with brakes',
+    'Open weights',
     'Least privilege',
-    'Retrieval that cites',
-    'Self-hosted inference',
-    'Evals before vibes',
-    'Assume injection',
+    'Guardrails by default',
+    'Grounded retrieval',
+    'Zero retention',
+    'Long-term maintenance',
   ],
 
   compare: {
