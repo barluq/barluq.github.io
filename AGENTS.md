@@ -8,7 +8,7 @@ Live at https://barluq.com.
 
 - Astro 7 static site, TypeScript strict. No UI framework, no SSR, no database.
 - One page `/` with sections Hero, Ticker, Compare, About, Open Source, Timeline and Contact.
-  `/404` is a standalone error page.
+  `/404`, `/cookies` and `/accessibility` are standalone pages.
 - Deployed to GitHub Pages by `.github/workflows/deploy.yml` on push to `main`.
   Node is pinned in `.node-version`; no manual deploy step.
 - Custom domain through `public/CNAME`; `site` in `astro.config.mjs` must stay
@@ -77,7 +77,8 @@ npm run generate-images   # only when the mark or social card copy changes
   surrounding file.
 - Accessibility target is WCAG 2.2 AA. Keep landmarks, the skip link,
   `aria-labelledby` on sections, visible focus styles and reduced-motion
-  handling.
+  handling. Update `src/pages/accessibility.astro` whenever that behaviour
+  changes, and keep its known-limitations list honest.
 - No third-party scripts, externally loaded fonts, analytics or cookies. The
   CSP in `astro.config.mjs` allows self-hosted resources only; keep it that way.
 - External links use `rel="noopener noreferrer"`.

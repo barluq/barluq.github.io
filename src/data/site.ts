@@ -170,11 +170,11 @@ export const site = {
   headerCta: 'Start a project',
 
   nav: [
-    { label: 'Compare', href: '#compare' },
-    { label: 'About', href: '#about' },
-    { label: 'Open source', href: '#open' },
-    { label: 'Timeline', href: '#timeline' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Compare', href: '/#compare' },
+    { label: 'About', href: '/#about' },
+    { label: 'Open source', href: '/#open' },
+    { label: 'Timeline', href: '/#timeline' },
+    { label: 'Contact', href: '/#contact' },
   ] satisfies NavItem[],
 
   hero: {
@@ -357,6 +357,14 @@ export const site = {
     storageKey: 'barluq.cookies',
     storageVersion: 1,
     noticeDays: 30,
+    lastUpdated: '2026-12-02',
+  },
+
+  accessibility: {
+    path: '/accessibility',
+    standard: 'WCAG 2.2, Level AA',
+    status: 'Substantially conforms',
+    contactSubject: 'Accessibility',
     lastUpdated: '2026-12-02',
   },
 
