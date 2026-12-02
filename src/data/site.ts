@@ -179,7 +179,7 @@ export const site = {
       status: 'demo',
       points: [
         'Vendor-locked to a specific AI provider',
-        'Has never drawn the system',
+        'Has never drawn the architecture',
         'Treats `curl | sh` as a security review',
         'Ships generated code unread',
         'Pastes client data into a chat window',
@@ -190,11 +190,11 @@ export const site = {
       label: 'good_ai_engineer',
       status: 'production',
       points: [
-        'Open-weight and open-agent first',
+        'Open-weight models and open-source agents',
         'Understands large-scale systems',
-        'Two decades of security and pentesting',
+        'Two decades of cybersecurity and pentesting',
         'Ships reviewed code, tests and docs',
-        'Zero retention on hardware you own',
+        'Self-hosted, or a zero-retention provider',
         'Docs that outlive the prompt',
       ],
     },
