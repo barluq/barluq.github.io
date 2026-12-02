@@ -2,6 +2,7 @@
 import Brand from './Brand.astro';
 import { site } from '../data/site';
 
+const { cookies } = site;
 const year = new Date().getFullYear();
 ---
 
@@ -15,6 +16,7 @@ const year = new Date().getFullYear();
 		<nav class="footer-links" aria-label="Footer">
 			<a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 			<a href={site.repo} target="_blank" rel="noopener noreferrer">Source ↗</a>
+			<a href={cookies.path}>Cookies</a>
 			<a href="#top">Back to top ↑</a>
 		</nav>
 

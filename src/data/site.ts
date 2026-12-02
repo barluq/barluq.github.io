@@ -352,6 +352,14 @@ export const site = {
     education: 'BSc and MSc, University of Hradec Králové, 2013\u20132018.',
   },
 
+  cookies: {
+    path: '/cookies',
+    storageKey: 'barluq.cookies',
+    storageVersion: 1,
+    noticeDays: 30,
+    lastUpdated: '2026-12-02',
+  },
+
   contact: {
     eyebrow: '05 // contact',
     title: 'Bring me the awkward part.',

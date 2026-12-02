@@ -9,6 +9,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import '@fontsource/permanent-marker/latin-400.css';
+import CookieNotice from '../components/CookieNotice.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -131,6 +132,7 @@ const graph = {
 	<body id="top" tabindex="-1">
 		<a class="skip-link" href="#main">Skip to content</a>
 		<slot />
+		<CookieNotice />
 		<script>
 			const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
 			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

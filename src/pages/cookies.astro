@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+
+const { cookies } = site;
+const noticeDaysLabel = `${cookies.noticeDays} ${cookies.noticeDays === 1 ? 'day' : 'days'}`;
+const lastUpdated = new Date(`${cookies.lastUpdated}T00:00:00Z`);
+const lastUpdatedLabel = new Intl.DateTimeFormat('en-GB', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(lastUpdated);
+---
+
+<Layout
+	title={`Cookies — ${site.name}`}
+	description={`What this site stores in your browser and why — zero tracking, no third-party content.`}
+>
+	<SiteHeader />
+
+	<main id="main" tabindex="-1">
+		<section class="section legal">
+			<div class="container">
+				<div class="legal-inner">
+					<p class="eyebrow">Legal</p>
+					<h1>Cookie Notice</h1>
+					<p class="lead">
+						This page describes what is stored in your browser when you visit this
+						site and why. There are no surprises.
+					</p>
+
+					<div class="legal-body">
+						<h2 id="cookies">1. No cookies</h2>
+						<p>
+							This site does not set cookies for analytics, advertising or tracking.
+							It does not use fingerprinting, web beacons, or any other technology
+							aimed at identifying users or their devices. We do not run active web
+							analytics, so visits cannot be tracked or profiled.
+						</p>
+
+						<h2>2. What is stored and why</h2>
+						<p>
+							The site stores one small preference in your browser's
+							<strong>localStorage</strong>. It is not a cookie, contains no
+							identifier, and is never sent to any server.
+						</p>
+						<dl class="legal-meta">
+							<div>
+								<dt>Key</dt>
+								<dd><code>{cookies.storageKey}</code></dd>
+							</div>
+							<div>
+								<dt>Purpose</dt>
+								<dd>Remembers that you dismissed the cookie notice.</dd>
+							</div>
+							<div>
+								<dt>Content</dt>
+								<dd>A version number and an expiry timestamp. No identifier.</dd>
+							</div>
+							<div>
+								<dt>Duration</dt>
+								<dd>
+									{noticeDaysLabel}, after which the notice is shown again; or until you
+									clear site data.
+								</dd>
+							</div>
+							<div>
+								<dt>Transmission</dt>
+								<dd>Stored locally and never sent to any server.</dd>
+							</div>
+							<div>
+								<dt>Legal basis</dt>
+								<dd>
+									Strictly necessary storage for the interface preference you requested by
+									dismissing the notice (Art. 5(3) ePrivacy Directive). No consent is
+									required.
+								</dd>
+							</div>
+						</dl>
+						<p>
+							You can delete this preference at any time through your browser's
+							site-data settings. The notice will then reappear on your next visit.
+						</p>
+
+						<h2>3. What the host sees</h2>
+						<p>
+							The site is hosted by <strong>GitHub Pages</strong>. Each page load
+							generates operational data that GitHub processes — in particular your
+							IP address, browser type and version, access time and requested URL.
+							These data serve solely for the technical operation and security of the
+							service. GitHub handles this data in the United States under the
+							<strong>EU–US Data Privacy Framework</strong> and standard contractual
+							clauses as safeguards. We do not access these logs in a form that would
+							allow tracking individual visitors.
+						</p>
+
+						<h2>4. Third-party content</h2>
+						<p>
+							This site loads no third-party scripts, fonts, images or embeds from
+							external servers. All fonts are self-hosted. Outbound links to
+							LinkedIn and GitHub are plain HTML links — they do not embed, track or
+							load any content from those services until you actively click them.
+						</p>
+
+						<h2>5. Your choices</h2>
+						<p>
+							You can decline the storage by not dismissing the notice. The notice
+							will reappear on each page load, but the site works identically with
+							or without it. There is no loss of functionality.
+						</p>
+
+						<h2>6. Changes to this notice</h2>
+						<p>
+							We may update this notice; the version number in storage is bumped so
+							you see the new version. The version published on this page is always
+							the current one.
+						</p>
+					</div>
+
+					<p class="legal-updated">
+						Last updated: <time datetime={cookies.lastUpdated}>{lastUpdatedLabel}</time>
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>
