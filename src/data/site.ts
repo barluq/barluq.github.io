@@ -42,6 +42,21 @@ export interface TimelineEntry {
   description: string;
 }
 
+export interface CompareColumn {
+  label: string;
+  status: string;
+  points: string[];
+}
+
+export interface CompareSection {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  bad: CompareColumn;
+  good: CompareColumn;
+  note: string;
+}
+
 export interface ContactDetail {
   label: string;
   value: string;
@@ -119,6 +134,7 @@ export const site = {
   headerCta: 'Start a project',
 
   nav: [
+    { label: 'Compare', href: '#compare' },
     { label: 'About', href: '#about' },
     { label: 'Capabilities', href: '#capabilities' },
     { label: 'Method', href: '#method' },
@@ -154,8 +170,39 @@ export const site = {
     'Assume injection',
   ],
 
+  compare: {
+    eyebrow: '01 // compare',
+    title: 'Two kinds of AI engineer.',
+    lead: 'Anyone can get a model to write code. Shipping it into a production system is a different job.',
+    bad: {
+      label: 'bad_ai_engineer',
+      status: 'demo',
+      points: [
+        'One vendor, two tabs',
+        'Has never drawn the system',
+        'Treats `curl | sh` as a security review',
+        'Ships generated code unread',
+        'Pastes client data into a chat window',
+        'Thinks `AGENTS.md` is the documentation',
+      ],
+    },
+    good: {
+      label: 'good_ai_engineer',
+      status: 'production',
+      points: [
+        'Open-weight and open-agent first',
+        'Understands large-scale systems',
+        'Two decades of security and pentesting',
+        'Ships reviewed code, tests and docs',
+        'Zero retention on hardware you own',
+        'Docs that outlive the prompt',
+      ],
+    },
+    note: 'The difference is not the model. It is the review, the scope and the exit plan.',
+  } satisfies CompareSection,
+
   about: {
-    eyebrow: '01 // about',
+    eyebrow: '02 // about',
     title: 'Agents, with the brakes fitted.',
     lead: 'The interesting part is not the demo. It is what happens when the demo meets a hostile web page and a production database.',
     paragraphs: [
@@ -196,7 +243,7 @@ export const site = {
   },
 
   openSource: {
-    eyebrow: '02 // open source',
+    eyebrow: '03 // open source',
     title: 'Nothing security-critical should be a black box.',
     lead: 'Open source is how I make security claims checkable. If a component holds credentials, decides what an agent can touch or shapes the answer it gives, you should be able to read it.',
     commitments: [
@@ -220,21 +267,21 @@ export const site = {
   },
 
   capabilities: {
-    eyebrow: '03 // capabilities',
+    eyebrow: '04 // capabilities',
     title: 'What I take on.',
     lead: 'Focused freelance work, from the model to the tool call. Four parts of one system, built together and open where it counts.',
     items: capabilities,
   },
 
   method: {
-    eyebrow: '04 // method',
+    eyebrow: '05 // method',
     title: 'Build the fence before the agent.',
     lead: 'Prompt injection is a permissions problem wearing a language-model costume. This is the order I work in.',
     steps: methodSteps,
   },
 
   timeline: {
-    eyebrow: '05 // timeline',
+    eyebrow: '06 // timeline',
     title: 'The turns.',
     lead: 'Not a CV. The points where the work changed shape, and what each one added.',
     entries: [
@@ -286,7 +333,7 @@ export const site = {
   },
 
   contact: {
-    eyebrow: '06 // contact',
+    eyebrow: '07 // contact',
     title: 'Bring me the awkward part.',
     lead: 'Freelance work for teams putting agents near real systems: architecture, retrieval, tool permissions and the security review that makes them shippable.',
     links: [

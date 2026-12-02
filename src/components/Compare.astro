@@ -1,0 +1,71 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../data/site';
+
+const { compare } = site;
+---
+
+<section class="section" id="compare" aria-labelledby="compare-title" tabindex="-1">
+	<div class="container">
+		<SectionHeading
+			id="compare-title"
+			eyebrow={compare.eyebrow}
+			title={compare.title}
+			lead={compare.lead}
+		/>
+
+		<div class="compare-grid">
+			<div class="compare-panel compare-panel--bad" data-reveal>
+				<div class="compare-head">
+					<h3 class="compare-label">{compare.bad.label}</h3>
+					<span class="compare-status">status: {compare.bad.status}</span>
+				</div>
+
+				<ul class="compare-list">
+					{
+						compare.bad.points.map((point) => (
+							<li class="compare-item">
+								<span class="compare-mark" aria-hidden="true">✗</span>
+								<span>
+									{
+										point
+											.split('`')
+											.map((chunk, index) => (index % 2 === 1 ? <code>{chunk}</code> : chunk))
+									}
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<span class="compare-vs" aria-hidden="true">vs</span>
+
+			<div class="compare-panel compare-panel--good" data-reveal style="--reveal-delay: 90ms">
+				<div class="compare-head">
+					<h3 class="compare-label">{compare.good.label}</h3>
+					<span class="compare-status">status: {compare.good.status}</span>
+				</div>
+
+				<ul class="compare-list">
+					{
+						compare.good.points.map((point) => (
+							<li class="compare-item">
+								<span class="compare-mark" aria-hidden="true">✓</span>
+								<span>
+									{
+										point
+											.split('`')
+											.map((chunk, index) => (index % 2 === 1 ? <code>{chunk}</code> : chunk))
+									}
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<p class="compare-note" data-reveal>{compare.note}</p>
+	</div>
+</section>
