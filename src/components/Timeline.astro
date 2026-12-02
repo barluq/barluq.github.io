@@ -1,0 +1,45 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../data/site';
+
+const { timeline } = site;
+const currentYear = new Date().getFullYear();
+---
+
+<section class="section" id="timeline" aria-labelledby="timeline-title" tabindex="-1">
+	<div class="container">
+		<SectionHeading
+			id="timeline-title"
+			eyebrow={timeline.eyebrow}
+			title={timeline.title}
+			lead={timeline.lead}
+		/>
+
+		<ol class="timeline">
+			{
+				timeline.entries.map((entry, index) => {
+					const isNow = Number(entry.year) === currentYear;
+					return (
+						<li class="timeline-item" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+							<div class="timeline-year" aria-hidden="true">
+								<time datetime={entry.year}>{entry.year}</time>
+								{isNow && <span class="timeline-now-dot" aria-hidden="true"></span>}
+							</div>
+							<div class="timeline-body">
+								<h3>
+									{entry.title}
+									{isNow && <span class="timeline-current">(now)</span>}
+								</h3>
+								<p class="timeline-meta">{entry.meta}</p>
+								<p>{entry.description}</p>
+							</div>
+						</li>
+					);
+				})
+			}
+		</ol>
+
+		<p class="timeline-note">{timeline.note}</p>
+		<p class="timeline-note timeline-note--edu">{timeline.education}</p>
+	</div>
+</section>

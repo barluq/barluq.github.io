@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+
+const { accessibility } = site;
+const lastUpdated = new Date(`${accessibility.lastUpdated}T00:00:00Z`);
+const lastUpdatedLabel = new Intl.DateTimeFormat('en-GB', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(lastUpdated);
+const feedbackHref = `mailto:${site.email}?subject=${encodeURIComponent(accessibility.contactSubject)}`;
+---
+
+<Layout
+	title={`Accessibility — ${site.name}`}
+	description={`How this site measures up against ${accessibility.standard}, what is known to fall short, and how to report a problem.`}
+>
+	<SiteHeader />
+
+	<main id="main" tabindex="-1">
+		<section class="section legal">
+			<div class="container">
+				<div class="legal-inner">
+					<p class="eyebrow">Legal</p>
+					<h1>Accessibility Statement</h1>
+					<p class="lead">
+						This site is meant to be usable by everyone, including people who navigate
+						with a keyboard, a screen reader or a magnified display. Here is how it is
+						built, where it falls short, and how to tell me when it does.
+					</p>
+
+					<dl class="legal-meta">
+						<div>
+							<dt>Standard</dt>
+							<dd>{accessibility.standard}</dd>
+						</div>
+						<div>
+							<dt>Status</dt>
+							<dd>{accessibility.status} (self-assessed)</dd>
+						</div>
+						<div>
+							<dt>Scope</dt>
+							<dd>All pages on barluq.com</dd>
+						</div>
+						<div>
+							<dt>Last reviewed</dt>
+							<dd>
+								<time datetime={accessibility.lastUpdated}>{lastUpdatedLabel}</time>
+							</dd>
+						</div>
+						<div>
+							<dt>Contact</dt>
+							<dd><a href={feedbackHref}>{site.email}</a></dd>
+						</div>
+					</dl>
+
+					<div class="legal-body">
+						<h2>1. Why this page exists</h2>
+						<p>
+							This is a personal site run by one person. The European Accessibility Act
+							exempts microenterprises like this one from its service obligations, and
+							the Web Accessibility Directive only binds public-sector bodies — so no
+							law requires this statement. It exists because accessible sites are
+							better sites, and because a claim about quality should be checkable.
+							The target is <strong>{accessibility.standard}</strong>, which is the
+							technical standard both of those regulations point at.
+						</p>
+
+						<h2>2. Conformance status</h2>
+						<p>
+							The site <strong>{accessibility.status.toLowerCase()}</strong> with
+							{accessibility.standard}. The two exceptions are listed under
+							<a href="#limitations">known limitations</a>; everything else is
+							verified. "Substantially conforms" means the content is accessible in
+							practice, with the stated gaps, rather than an unqualified badge.
+						</p>
+
+						<h2 id="measures">3. What is in place</h2>
+						<ul>
+							<li>
+								<strong>Keyboard first.</strong> Every interactive element is reachable
+								and operable with a keyboard alone. Focus is always visible, with an
+								outline that clears its container.
+							</li>
+							<li>
+								<strong>Structure.</strong> A landmark header, main and footer on every
+								page, one <code>h1</code> per page, and a heading order that does not
+								skip levels.
+							</li>
+							<li>
+								<strong>Skip link.</strong> The first Tab press offers "Skip to content",
+								so the navigation can be bypassed.
+							</li>
+							<li>
+								<strong>Contrast.</strong> Body copy runs at roughly 7.7:1 and links at
+								11.5:1 against the page background — both well above the 4.5:1
+								requirement for normal text. Focus rings clear 3:1.
+							</li>
+							<li>
+								<strong>Motion.</strong> Animations, scroll reveals and the cookie bar
+								slide are all disabled under <code>prefers-reduced-motion</code>, and no
+								content moves or flashes on its own.
+							</li>
+							<li>
+								<strong>Zoom and reflow.</strong> Text scales to 200% and the layout
+								reflows to a 320 CSS-pixel viewport without loss of content or
+								horizontal scrolling.
+							</li>
+							<li>
+								<strong>No traps or timers.</strong> No CAPTCHA, no time limits, no
+								autoplaying media, and nothing that requires a drag gesture.
+							</li>
+							<li>
+								<strong>Media.</strong> There are no content images to describe; the
+								architecture diagram is an SVG with a title and a caption, and the
+								decorative hero terminal is hidden from assistive technology.
+							</li>
+							<li>
+								<strong>Language.</strong> The page declares British English
+								(<code>lang="en-GB"</code>), so screen readers pronounce it correctly.
+							</li>
+						</ul>
+
+						<h2 id="limitations">4. Known limitations</h2>
+						<ul>
+							<li>
+								The system diagram in the About section is a single graphic. Its caption
+								explains the flow, but there is no equivalent long-form text description
+								of every connection. A screen reader user gets the caption, not the full
+								topology.
+							</li>
+							<li>
+								The hero terminal is decorative and marked <code>aria-hidden</code>. Its
+								contents are not announced; the same information is in the visible
+								heading and lead paragraph.
+							</li>
+						</ul>
+						<p>
+							Nothing else is known to fail. That is not a guarantee: accessibility
+							bugs hide in combinations of browser, assistive technology and zoom
+							level, which is why the feedback route below matters.
+						</p>
+
+						<h2>5. Feedback</h2>
+						<p>
+							If something blocks you — a control you cannot reach, text you cannot
+							read, a page that breaks when magnified — write to
+							<a href={feedbackHref}>{site.email}</a> with
+							"<strong>{accessibility.contactSubject}</strong>" in the subject line. A
+							description of the page, browser and assistive technology helps, but
+							anything is better than silence. Reports are answered personally, usually
+							within a few working days.
+						</p>
+
+						<h2>6. Enforcement</h2>
+						<p>
+							Because this site is outside the scope of the European Accessibility Act
+							and the Web Accessibility Directive, there is no statutory complaints
+							procedure to invoke. The practical route is the e-mail address above; the
+							alternative is simply not using the site, which is not a great outcome for
+							either of us.
+						</p>
+
+						<h2>7. How this was assessed</h2>
+						<p>
+							By hand, on the built site: keyboard traversal of every page, focus
+							visibility, 200% zoom and 320 px reflow, computed contrast ratios from the
+							design tokens, a pass with reduced motion enabled, and a check that each
+							section is labelled and each page declares one main heading. No automated
+							overlay or third-party widget is used, because those tend to hide problems
+							rather than fix them.
+						</p>
+
+						<h2>8. Changes to this statement</h2>
+						<p>
+							The statement is reviewed whenever the layout, navigation or motion
+							behaviour changes. The version published here is always the current one.
+						</p>
+					</div>
+
+					<p class="legal-updated">
+						Last reviewed:
+						<time datetime={accessibility.lastUpdated}>{lastUpdatedLabel}</time>
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>

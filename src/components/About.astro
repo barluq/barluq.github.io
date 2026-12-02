@@ -1,0 +1,49 @@
+---
+import AboutDiagram from './AboutDiagram.astro';
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../data/site';
+
+const { about } = site;
+---
+
+<section class="section" id="about" aria-labelledby="about-title" tabindex="-1">
+	<div class="container">
+		<SectionHeading
+			id="about-title"
+			eyebrow={about.eyebrow}
+			title={about.title}
+			lead={about.lead}
+		/>
+
+		<AboutDiagram />
+
+		<ul class="principles principles--legend">
+			{
+				about.principles.map((principle, index) => (
+					<li class="principle" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+						<span class="principle-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+						<div>
+							<h3>{principle.title}</h3>
+							<p>{principle.description}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="toolbox" data-reveal>
+			{
+				about.toolbox.map((group) => (
+					<div>
+						<p class="toolbox-label">{group.label}</p>
+						<ul class="pills">
+							{group.items.map((item) => (
+								<li class="pill">{item}</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

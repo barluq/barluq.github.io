@@ -1,0 +1,283 @@
+---
+import { site } from '../data/site';
+
+const { diagram } = site.about;
+const [planner, workers, tools] = diagram.agents.rows;
+const [store, vector, context] = diagram.memory.rows;
+const [gatewayKeys, gatewayBudgets, gatewayZdr, gatewayAllowlist, gatewayAudit] =
+	diagram.gateway.checks;
+const [providerTitle, providerRetention, providerTraining] = diagram.providers.lines;
+const [webLine] = diagram.web.lines;
+---
+
+<figure class="diagram" data-reveal>
+	<svg
+		class="diagram-art diagram-art--wide"
+		viewBox="0 0 960 460"
+		width="960"
+		height="460"
+		role="img"
+		aria-labelledby="dg-title-w"
+		aria-describedby="dg-caption"
+		focusable="false"
+	>
+		<title id="dg-title-w">{diagram.title}</title>
+		<defs>
+			<marker
+				id="dg-aw-w"
+				class="dg-arrow"
+				viewBox="0 0 9 9"
+				refX="7.5"
+				refY="4.5"
+				markerWidth="8"
+				markerHeight="8"
+				orient="auto"
+			>
+				<path d="M1.5 1.5 L7 4.5 L1.5 7.5" fill="none" stroke-width="1.3" />
+			</marker>
+			<marker
+				id="dg-awm-w"
+				class="dg-arrow dg-arrow--muted"
+				viewBox="0 0 9 9"
+				refX="7.5"
+				refY="4.5"
+				markerWidth="8"
+				markerHeight="8"
+				orient="auto"
+			>
+				<path d="M1.5 1.5 L7 4.5 L1.5 7.5" fill="none" stroke-width="1.3" />
+			</marker>
+		</defs>
+
+		<text class="dg-label" x="24" y="30">{diagram.taskLabel}</text>
+		<text class="dg-flow" x="70" y="30">{diagram.task}</text>
+		<text class="dg-flow" x="936" y="30" text-anchor="end">{diagram.figure}</text>
+		<line class="dg-rule" x1="24" y1="44" x2="936" y2="44" />
+
+		<text class="dg-label" x="24" y="58">{diagram.fence}</text>
+		<path class="dg-fence" d="M24 64 H600 V96 M600 332 V436 H24 V64" />
+
+		<text class="dg-label" x="48" y="90">{diagram.agents.label}</text>
+		<rect class="dg-box" x="48" y="100" width="252" height="56" />
+		<text class="dg-name" x="62" y="125">{planner.title}</text>
+		<text class="dg-text" x="62" y="143">{planner.detail}</text>
+		<rect class="dg-box" x="48" y="168" width="252" height="56" />
+		<text class="dg-name" x="62" y="193">{workers.title}</text>
+		<text class="dg-text" x="62" y="211">{workers.detail}</text>
+		<rect class="dg-box" x="48" y="236" width="252" height="56" />
+		<text class="dg-name" x="62" y="261">{tools.title}</text>
+		<text class="dg-text" x="62" y="279">{tools.detail}</text>
+
+		<path class="dg-wire" d="M174 292 V314" marker-end="url(#dg-aw-w)" />
+		<text class="dg-flow" x="184" y="307">{diagram.flow.recall}</text>
+
+		<text class="dg-label" x="66" y="310">{diagram.memory.label}</text>
+		<rect class="dg-box" x="48" y="318" width="252" height="94" />
+		<line class="dg-hair" x1="48" y1="351" x2="300" y2="351" />
+		<line class="dg-hair" x1="48" y1="382" x2="300" y2="382" />
+		<text class="dg-name" x="62" y="340">{store.title}</text>
+		<text class="dg-text" x="150" y="340">· {store.detail}</text>
+		<text class="dg-name" x="62" y="371">{vector.title}</text>
+		<text class="dg-text" x="150" y="371">· {vector.detail}</text>
+		<text class="dg-name" x="62" y="402">{context.title}</text>
+		<text class="dg-text" x="150" y="402">· {context.detail}</text>
+
+		<path
+			class="dg-wire"
+			d="M300 128 H320 M300 196 H320 M300 264 H320 M320 128 V264 M320 196 H336"
+			marker-end="url(#dg-aw-w)"
+		/>
+
+		<rect class="dg-shadow" x="345" y="101" width="260" height="236" />
+		<rect class="dg-box-strong" x="340" y="96" width="260" height="236" />
+		<text class="dg-label" x="354" y="120">{diagram.gateway.label}</text>
+		<text class="dg-sub" x="354" y="142">{diagram.gateway.title}</text>
+		<line class="dg-hair" x1="354" y1="154" x2="586" y2="154" />
+		<rect class="dg-mark" x="354" y="172" width="5" height="5" />
+		<text class="dg-text" x="366" y="178">{gatewayKeys}</text>
+		<rect class="dg-mark" x="354" y="198" width="5" height="5" />
+		<text class="dg-text" x="366" y="204">{gatewayBudgets}</text>
+		<rect class="dg-mark" x="354" y="224" width="5" height="5" />
+		<text class="dg-text" x="366" y="230">{gatewayZdr}</text>
+		<rect class="dg-mark" x="354" y="250" width="5" height="5" />
+		<text class="dg-text" x="366" y="256">{gatewayAllowlist}</text>
+		<rect class="dg-mark" x="354" y="276" width="5" height="5" />
+		<text class="dg-text" x="366" y="282">{gatewayAudit}</text>
+		<line class="dg-hair" x1="354" y1="296" x2="586" y2="296" />
+		<text class="dg-text" x="354" y="318">{diagram.gateway.note}</text>
+
+		<rect class="dg-box" x="720" y="96" width="216" height="92" />
+		<text class="dg-label" x="736" y="120">{diagram.providers.label}</text>
+		<text class="dg-provider" x="736" y="142">{providerTitle}</text>
+		<text class="dg-text" x="736" y="162">{providerRetention}</text>
+		<text class="dg-text" x="736" y="178">{providerTraining}</text>
+		<rect class="dg-chip" x="886" y="108" width="36" height="14" />
+		<text class="dg-chip-text" x="904" y="118.5" text-anchor="middle">{diagram.providers.tag}</text>
+
+		<rect class="dg-box dg-dashed" x="720" y="212" width="216" height="128" />
+		<text class="dg-label" x="736" y="236">{diagram.web.label}</text>
+		<text class="dg-name" x="736" y="258">{diagram.web.title}</text>
+		<text class="dg-text" x="736" y="278">{webLine}</text>
+		<line class="dg-hair" x1="736" y1="298" x2="920" y2="298" />
+		<text class="dg-text" x="736" y="322">{diagram.web.note}</text>
+
+		<path class="dg-wire" d="M600 150 H716" marker-end="url(#dg-aw-w)" />
+		<text class="dg-flow" x="658" y="142" text-anchor="middle">{diagram.flow.models}</text>
+
+		<path class="dg-wire" d="M600 264 H716" marker-end="url(#dg-aw-w)" />
+		<text class="dg-flow" x="658" y="256" text-anchor="middle">{diagram.flow.tools}</text>
+
+		<path class="dg-wire-muted" d="M716 300 H604" marker-end="url(#dg-awm-w)" />
+		<text class="dg-flow" x="658" y="292" text-anchor="middle">{diagram.flow.dataIn}</text>
+
+		<path class="dg-wire-hot" d="M800 340 V392 H606" />
+		<path class="dg-x" d="M594 386 L606 398 M606 386 L594 398" />
+		<text class="dg-note" x="586" y="410" text-anchor="end">{diagram.blocked}</text>
+
+		<rect class="dg-port" x="598" y="148" width="4" height="4" />
+		<rect class="dg-port" x="598" y="262" width="4" height="4" />
+		<rect class="dg-port" x="598" y="298" width="4" height="4" />
+
+		<path class="dg-packet" d="M600 150 H716" />
+
+		<rect class="dg-badge" x="41" y="311" width="14" height="14" />
+		<text class="dg-num" x="48" y="321" text-anchor="middle">01</text>
+		<rect class="dg-badge" x="333" y="89" width="14" height="14" />
+		<text class="dg-num" x="340" y="99" text-anchor="middle">02</text>
+		<rect class="dg-badge" x="713" y="205" width="14" height="14" />
+		<text class="dg-num" x="720" y="215" text-anchor="middle">03</text>
+	</svg>
+
+	<svg
+		class="diagram-art diagram-art--tall"
+		viewBox="0 0 400 792"
+		width="400"
+		height="792"
+		role="img"
+		aria-labelledby="dg-title-t"
+		aria-describedby="dg-caption"
+		focusable="false"
+	>
+		<title id="dg-title-t">{diagram.title}</title>
+		<defs>
+			<marker
+				id="dg-aw-t"
+				class="dg-arrow"
+				viewBox="0 0 9 9"
+				refX="7.5"
+				refY="4.5"
+				markerWidth="8"
+				markerHeight="8"
+				orient="auto"
+			>
+				<path d="M1.5 1.5 L7 4.5 L1.5 7.5" fill="none" stroke-width="1.3" />
+			</marker>
+			<marker
+				id="dg-awm-t"
+				class="dg-arrow dg-arrow--muted"
+				viewBox="0 0 9 9"
+				refX="7.5"
+				refY="4.5"
+				markerWidth="8"
+				markerHeight="8"
+				orient="auto"
+			>
+				<path d="M1.5 1.5 L7 4.5 L1.5 7.5" fill="none" stroke-width="1.3" />
+			</marker>
+		</defs>
+
+		<text class="dg-label" x="20" y="24">{diagram.taskLabel}</text>
+		<text class="dg-flow" x="56" y="24">{diagram.task}</text>
+		<line class="dg-rule" x1="20" y1="36" x2="380" y2="36" />
+
+		<text class="dg-label" x="20" y="50">{diagram.fence}</text>
+		<path
+			class="dg-fence"
+			d="M20 56 H380 V580 H348 M332 580 H288 M272 580 H108 M92 580 H20 V56"
+		/>
+
+		<text class="dg-label" x="24" y="78">{diagram.memory.label}</text>
+		<rect class="dg-box" x="24" y="86" width="352" height="108" />
+		<line class="dg-hair" x1="24" y1="128" x2="376" y2="128" />
+		<line class="dg-hair" x1="24" y1="164" x2="376" y2="164" />
+		<text class="dg-name" x="38" y="110">{store.title}</text>
+		<text class="dg-text" x="150" y="110">· {store.detail}</text>
+		<text class="dg-name" x="38" y="146">{vector.title}</text>
+		<text class="dg-text" x="150" y="146">· {vector.detail}</text>
+		<text class="dg-name" x="38" y="182">{context.title}</text>
+		<text class="dg-text" x="150" y="182">· {context.detail}</text>
+
+		<path class="dg-wire" d="M340 194 V216" marker-end="url(#dg-aw-t)" />
+		<text class="dg-flow" x="330" y="208" text-anchor="end">{diagram.flow.recall}</text>
+
+		<text class="dg-label" x="24" y="212">{diagram.agents.label}</text>
+		<rect class="dg-box" x="24" y="220" width="352" height="152" />
+		<line class="dg-hair" x1="24" y1="270" x2="376" y2="270" />
+		<line class="dg-hair" x1="24" y1="321" x2="376" y2="321" />
+		<text class="dg-name" x="38" y="244">{planner.title}</text>
+		<text class="dg-text" x="38" y="260">{planner.detail}</text>
+		<text class="dg-name" x="38" y="294">{workers.title}</text>
+		<text class="dg-text" x="38" y="310">{workers.detail}</text>
+		<text class="dg-name" x="38" y="345">{tools.title}</text>
+		<text class="dg-text" x="38" y="361">{tools.detail}</text>
+
+		<path class="dg-wire" d="M200 372 V400" marker-end="url(#dg-aw-t)" />
+
+		<rect class="dg-shadow" x="29" y="409" width="352" height="160" />
+		<rect class="dg-box-strong" x="24" y="404" width="352" height="160" />
+		<text class="dg-label" x="38" y="428">{diagram.gateway.label}</text>
+		<text class="dg-sub" x="38" y="450">{diagram.gateway.title}</text>
+		<line class="dg-hair" x1="38" y1="462" x2="362" y2="462" />
+		<rect class="dg-mark" x="38" y="480" width="5" height="5" />
+		<text class="dg-text" x="50" y="486">{gatewayKeys}</text>
+		<rect class="dg-mark" x="38" y="502" width="5" height="5" />
+		<text class="dg-text" x="50" y="508">{gatewayBudgets}</text>
+		<rect class="dg-mark" x="38" y="524" width="5" height="5" />
+		<text class="dg-text" x="50" y="530">{gatewayZdr}</text>
+		<rect class="dg-mark" x="210" y="480" width="5" height="5" />
+		<text class="dg-text" x="222" y="486">{gatewayAllowlist}</text>
+		<rect class="dg-mark" x="210" y="502" width="5" height="5" />
+		<text class="dg-text" x="222" y="508">{gatewayAudit}</text>
+		<line class="dg-hair" x1="38" y1="542" x2="362" y2="542" />
+		<text class="dg-text" x="38" y="556">{diagram.gateway.note}</text>
+
+		<path class="dg-wire" d="M100 564 V632" marker-end="url(#dg-aw-t)" />
+		<text class="dg-flow" x="92" y="592" text-anchor="end">{diagram.flow.models}</text>
+		<path class="dg-wire" d="M280 564 V632" marker-end="url(#dg-aw-t)" />
+		<text class="dg-flow" x="272" y="592" text-anchor="end">{diagram.flow.tools}</text>
+		<path class="dg-wire-muted" d="M340 632 V568" marker-end="url(#dg-awm-t)" />
+		<text class="dg-flow" x="338" y="610" text-anchor="end">{diagram.flow.untrusted}</text>
+
+		<rect class="dg-box" x="24" y="636" width="172" height="108" />
+		<text class="dg-label" x="38" y="660">{diagram.providers.label}</text>
+		<text class="dg-provider" x="38" y="684">{providerTitle}</text>
+		<text class="dg-text" x="38" y="706">{providerRetention}</text>
+		<text class="dg-text" x="38" y="728">{providerTraining}</text>
+		<rect class="dg-chip" x="150" y="630" width="38" height="14" />
+		<text class="dg-chip-text" x="169" y="640.5" text-anchor="middle">{diagram.providers.tag}</text>
+
+		<rect class="dg-box dg-dashed" x="188" y="636" width="188" height="144" />
+		<text class="dg-label" x="202" y="660">{diagram.web.label}</text>
+		<text class="dg-name" x="202" y="684">{diagram.web.title}</text>
+		<text class="dg-text" x="202" y="706">{webLine}</text>
+		<text class="dg-text" x="202" y="728">{diagram.web.note}</text>
+		<line class="dg-hair" x1="202" y1="740" x2="362" y2="740" />
+		<path class="dg-x" d="M202 750 L214 762 M214 750 L202 762" />
+		<text class="dg-note" x="220" y="760">{diagram.blocked}</text>
+
+		<rect class="dg-port" x="98" y="578" width="4" height="4" />
+		<rect class="dg-port" x="278" y="578" width="4" height="4" />
+		<rect class="dg-port" x="338" y="578" width="4" height="4" />
+
+		<path class="dg-packet" d="M100 564 V632" />
+
+		<rect class="dg-badge" x="355" y="79" width="14" height="14" />
+		<text class="dg-num" x="362" y="89" text-anchor="middle">01</text>
+		<rect class="dg-badge" x="17" y="397" width="14" height="14" />
+		<text class="dg-num" x="24" y="407" text-anchor="middle">02</text>
+		<rect class="dg-badge" x="355" y="629" width="14" height="14" />
+		<text class="dg-num" x="362" y="639" text-anchor="middle">03</text>
+	</svg>
+
+	<figcaption class="diagram-caption" id="dg-caption">{diagram.caption}</figcaption>
+</figure>
