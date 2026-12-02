@@ -392,7 +392,7 @@ export const site = {
     details: [
       { label: 'Based in', value: 'Prague, Czechia' },
       { label: 'Working', value: 'Remote, CET' },
-      { label: 'VAT', value: 'CZ30194822' },
+      { label: 'VAT', value: 'CZ685728881' },
       { label: 'Engagements', value: 'Project or retainer' },
       { label: 'Handover', value: 'Source, evals, docs' },
     ] satisfies ContactDetail[],
